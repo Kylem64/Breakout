@@ -13,9 +13,9 @@ public class BatBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.LeftArrow)) {
+        if (Input.GetKey(KeyCode.LeftArrow) && (transform.localPosition.x > -6.6) ) {
             transform.localPosition += Vector3.left * speed * Time.deltaTime;
-        } else if (Input.GetKey(KeyCode.RightArrow)) {
+        } else if (Input.GetKey(KeyCode.RightArrow) && (transform.localPosition.x < 6.6)) {
             transform.localPosition += Vector3.right * speed * Time.deltaTime;
 
         }
