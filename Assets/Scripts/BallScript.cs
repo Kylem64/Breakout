@@ -7,12 +7,15 @@ public class BallScript : MonoBehaviour
     private Vector3 ballPosition;
     private Vector2 ballInitialForce;
     public GameObject playerObject;
+    public int lives;
+    private bool gameOver;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // reset the force 
 		GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+        
 
         // Create force 
         ballInitialForce = new Vector2(50.0f, 50.0f);
@@ -22,6 +25,9 @@ public class BallScript : MonoBehaviour
 
         // Ball position
         ballPosition = transform.position;
+        
+        gameOver = false;
+        lives = 3;
     }
 
     // Update is called once per frame
@@ -29,7 +35,7 @@ public class BallScript : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space) == true) { 
             // Check if ball is already in play
-            if (!ballIsActive) {
+            if ((!ballIsActive) && (!gameOver)) {
                 // If not applies initial force to the ball and sets as active
                 GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
                 GetComponent<Rigidbody2D>().AddForce(ballInitialForce);
@@ -55,6 +61,10 @@ public class BallScript : MonoBehaviour
 			ballPosition.x = playerObject.transform.position.x;
 			ballPosition.y = 3.15f;
 			transform.position = ballPosition;
+            lives = (lives - 1);
+            if (lives == 0){
+                gameOver = true;
+            }
 		}
     }
 }
