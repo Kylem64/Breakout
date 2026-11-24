@@ -98,8 +98,6 @@ public class BallScript : MonoBehaviour
                     break;
 
             }
-                
-
         }
         
         if (ballIsActive && (collision.gameObject.name == "bottomWall (1)")) {
@@ -108,15 +106,19 @@ public class BallScript : MonoBehaviour
 			ballPosition.y = -0.46f;
 			transform.position = ballPosition;
             lives = (lives - 1);
+            rb.linearVelocity = Vector3.zero;
             if (lives == 0){
                 gameOver = true;
             }
 		}
     }
     public void initialLaunch(Vector3 launchDirection){
+            rb.linearVelocity = Vector3.zero;
+            speed = 1.5f;
             float launchAngle = UnityEngine.Random.Range(-20f, 20f);
             Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * launchDirection;
             rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
             ballIsActive = !ballIsActive;
+            speed = 5f;
     }
 }
