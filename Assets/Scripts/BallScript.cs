@@ -1,5 +1,9 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
+// https://bdragon1727.itch.io/basic-pixel-health-bar-and-scroll-bar
+// https://beamedeighth.itch.io/simplekeys-animated-pixel-keyboard-keys
+// https://www.framesprite.com/guides/unity-sprite-sheet
+// https://ansimuz.itch.io/parallax-forest
 
 public class BallScript : MonoBehaviour
 {
