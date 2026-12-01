@@ -5,6 +5,7 @@ using UnityEngine;
 // https://www.framesprite.com/guides/unity-sprite-sheet
 // https://ansimuz.itch.io/parallax-forest
 //https://bongseng.itch.io/wip-winter-night-parallax
+// https://purrplecat.itch.io/oasis
 
 
 public class BallScript : MonoBehaviour
