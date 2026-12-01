@@ -13,6 +13,10 @@ public class BallScript : MonoBehaviour
     public float speed;
     public FlashUI flashUI;
     public ParticleSystem hitParticles;
+    public ParticleSystem DestroyParticles;
+    private AudioSource audioSource;
+    public AudioClip brickHitSound;
+    public AudioClip lifeLossSound;
 
     void Awake(){
         rb = GetComponent<Rigidbody2D>();
@@ -21,7 +25,8 @@ public class BallScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+        // Set up Audio 
+        audioSource = GetComponent<AudioSource>();
 
         // reset the force 
 		rb.linearVelocity = Vector3.zero;
@@ -73,13 +78,14 @@ public class BallScript : MonoBehaviour
     public void OnCollisionEnter2D(Collision2D collision)
     {
         if (ballIsActive) {
-            switch (collision.gameObject.name){
-                case "bottomWall (1)":
+            switch (collision.gameObject.tag){
+                case "BottomWall":
                     ballIsActive = !ballIsActive;
                     ballPosition.x = playerObject.transform.position.x;
                     ballPosition.y = -0.46f;
                     transform.position = ballPosition;
                     flashUI.Flash();
+                    audioSource.PlayOneShot(lifeLossSound);
                     lives = (lives - 1);
                     if (lives == 0) {
                         gameOver = true;
@@ -99,10 +105,17 @@ public class BallScript : MonoBehaviour
 
                     //Put the calculations together
                     Vector2 newDir = new Vector2(normalizedOffset * 2f, 1f).normalized;
-
                     // Change the linearVelocity so the ball goes in our new direction
                     rb.linearVelocity = newDir * speed;
                     break;
+
+                case "Brick":
+                    Destroy(collision.gameObject);
+                    audioSource.PlayOneShot(brickHitSound);
+                    ParticleSystem ps2 = Instantiate(DestroyParticles, collision.transform.position, Quaternion.identity);
+                    ps2.Play();
+                    break;
+
 
             }
         }
