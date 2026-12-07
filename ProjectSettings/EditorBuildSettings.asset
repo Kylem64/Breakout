@@ -6,10 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Tutorial.unity
+    guid: 30a56caf774ebfc4290c267fc65885a7
+  - enabled: 1
     path: Assets/Breakout.unity
     guid: a964dafb441fc0141b42f9df7bb110d4
   - enabled: 1
-    path: Assets/Tutorial.unity
-    guid: 30a56caf774ebfc4290c267fc65885a7
+    path: Assets/GameOver.unity
+    guid: 07472bef4b277494e88f7df5d53c806d
+  - enabled: 1
+    path: Assets/Win.unity
+    guid: 78c538bee2c99dc4897786e93436809b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

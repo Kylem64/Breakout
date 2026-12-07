@@ -1,25 +1,32 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BallSpawner : MonoBehaviour
 {
     private int width = 10;
-    private int height = 5;
+    private int height = 4;
     public GameObject brickPrefab;
     private GameObject brickClone;
+    public Canvas canvasText1;
+    public Canvas pauseMenu;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        createBricks();
+        CreateBricks();
+        pauseMenu.enabled = false;
+
+        // After 5 seconds text dissapears
+        Invoke("DisableText", 5f);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+    void Update(){
+        if(Input.GetKeyDown(KeyCode.Return)){
+            togglePause();
+        }
     }
 
-    void createBricks()
+    void CreateBricks()
     {
         Vector3 spawnObjectPos = transform.position;
         for (float x = 0f; x < width; x++)
@@ -31,4 +38,25 @@ public class BallSpawner : MonoBehaviour
             }
         }
     }
+
+    void DisableText()
+    { 
+        canvasText1.enabled = false; 
+    }    
+
+    void togglePause()
+	{
+		if(Time.timeScale == 0f)
+		{
+			Time.timeScale = 1f;
+            pauseMenu.enabled = false;
+		}
+
+		else
+		{
+			Time.timeScale = 0f;
+            pauseMenu.enabled = true;
+		}
+	}
+
 }

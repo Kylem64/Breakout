@@ -6,6 +6,7 @@ public class FlashUI : MonoBehaviour
 {
     private Image panelImage;
     private Coroutine flashRoutine;
+    private Coroutine flashing;
     private float flashDuration = 0.3f;
     private Color flashColor = new Color(1, 0, 0, 0.5f); // semi-transparent red
     
@@ -15,7 +16,7 @@ public class FlashUI : MonoBehaviour
         panelImage.color = new Color(0, 0, 0, 0); // fully transparent at start
     }
 
-    public void Flash()
+    public void StartFlash()
     {
         if (flashRoutine != null)
         StopCoroutine(flashRoutine);
@@ -32,5 +33,17 @@ public class FlashUI : MonoBehaviour
             panelImage.color = new Color(1, 0, 0, alpha);
             yield return null;
         }
+    }
+
+    public IEnumerator FlashTrigger(int noFlash){
+        // Loop flashes for whatever the number passed into the fucntion is
+        for (float x = 0f; x < noFlash; x++){
+            StartFlash();
+            yield return new WaitForSeconds(1f);
+        }
+    }
+
+    public void Flash(int noFlash){
+        flashing = StartCoroutine(FlashTrigger(noFlash));
     }
 }
